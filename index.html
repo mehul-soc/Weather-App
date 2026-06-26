@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Yashwant Prasad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button class="theme-btn" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <div>
+                    <h1>Weather App</h1>
+                    <p class="tagline">Real-time weather updates for any location</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-container">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name (e.g., Bhopal, Indore, Ahmedabad)">
+                <button id="searchBtn">
+                    <i class="fas fa-search"></i> Search Weather
+                </button>
+            </div>
+            <div class="location-buttons">
+                <button class="location-btn" data-city="Bhopal">Bhopal</button>
+                <button class="location-btn" data-city="Indore">Indore</button>
+                <button class="location-btn" data-city="Ahmedabad">Ahmedabad</button>
+                <button class="location-btn" data-city="Bengaluru">Bengaluru</button>
+                <button class="location-btn" data-city="Delhi">Delhi</button>
+                <button class="location-btn" id="currentLocationBtn">
+                    <i class="fas fa-location-arrow"></i> Current Location
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="errorText">City not found. Please try again.</p>
+        </div>
+
+        <!-- Weather Display -->
+        <section class="weather-display" id="weatherDisplay">
+            <div class="current-weather">
+                <div class="weather-left">
+                    <div class="location-info">
+                        <h2 id="locationName">Bhopal</h2>
+                        <p class="date-time" id="currentDateTime">Monday, 15 Jan 2024 | 10:30 AM</p>
+                    </div>
+                    <div class="temperature">
+                        <span id="currentTemp">24</span>°C
+                    </div>
+                    <div class="weather-description">
+                        <i class="fas fa-sun" id="weatherMainIcon"></i>
+                        <span id="weatherDescription">Sunny</span>
+                    </div>
+                </div>
+                <div class="weather-right">
+                    <div class="weather-icon sunny" id="weatherBigIcon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="temp-range">
+                        <p>H: <span id="maxTemp">28</span>°C • L: <span id="minTemp">18</span>°C</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-card">
+                    <i class="fas fa-temperature-high"></i>
+                    <h4>Feels Like</h4>
+                    <p id="feelsLike">25°C</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-tint"></i>
+                    <h4>Humidity</h4>
+                    <p id="humidity">65%</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-wind"></i>
+                    <h4>Wind Speed</h4>
+                    <p id="windSpeed">12 km/h</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-compress-alt"></i>
+                    <h4>Pressure</h4>
+                    <p id="pressure">1013 hPa</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-eye"></i>
+                    <h4>Visibility</h4>
+                    <p id="visibility">10 km</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-sun"></i>
+                    <h4>UV Index</h4>
+                    <p id="uvIndex">5</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forecast Section -->
+        <section class="forecast-container">
+            <h3 class="section-title">
+                <i class="fas fa-calendar-alt"></i> 5-Day Forecast
+            </h3>
+            <div class="forecast-days" id="forecastDays">
+                <!-- Forecast days will be added here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-container">
+            <h3 class="section-title">
+                <i class="fas fa-map-marked-alt"></i> Location Map
+            </h3>
+            <div id="weatherMap"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="developer-info">
+                <div class="contact-item">
+                    <i class="fas fa-user"></i>
+                    <p>Yashwant Prasad</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <p>7000989995</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>yashwantprasad216@gmail.com</p>
+                </div>
+            </div>
+            <p>© 2024 Weather App. All weather data from OpenWeatherMap API</p>
+        </footer>
+    </div>
+
+    <!-- OpenWeatherMap API Key -->
+    <script>
+        const API_KEY = '4d5d9fae1cfd97c7dba507ddc247c8e0';
+    </script>
+    
+    <!-- Leaflet CSS & JS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="script.js"> </script>
+</body>
+</html>
